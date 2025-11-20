@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# TypeScript Next.js + Supabase SaaS Starter
+
+AI-native starter that bakes in the conventions from `docs/ai-setup.md`, so every SaaS project begins with the same proven foundation.
+
+## Stack
+- Next.js 14 App Router (Server Components + Server Actions)
+- TypeScript (strict)
+- Prisma + Postgres (point `DATABASE_URL` to Supabase)
+- Tailwind CSS
+- Zod for validation
+- Vitest for unit tests
 
 ## Getting Started
-
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local # fill in Supabase + Postgres details
+npx prisma migrate dev --name init
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Visit http://localhost:3000 for the marketing site and http://localhost:3000/dashboard for the demo dashboard.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What You Get
+- Opinionated routing setup: `app/(marketing)`, `app/(dashboard)`, `app/api/*`
+- Services layer in `src/lib/services` that centralizes Prisma access
+- Env validation (`src/config/env.ts`), domain types, and Zod schemas
+- Sample Projects flow (list + create) showcasing server actions + `useFormState`
+- Vitest configured with tsconfig path aliases and example service tests
+- AI playbooks: `docs/ai-setup.md`, `docs/feature-brief-template.md`, `.cursorrules`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Workflow
+1. Use this repo as a GitHub template.
+2. Replace `src/lib/auth.ts` with Supabase Auth/NextAuth/Clerk before production.
+3. Capture new work in `docs/feature-brief-template.md`.
+4. Feed the brief + `docs/ai-setup.md` to Cursor/Claude/etc. so AI follows your house style.
+5. Keep all DB access inside services, validation inside `src/lib/validation`, and domain types inside `src/types`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Scripts
+- `npm run dev` – Next.js dev server
+- `npm run lint` – ESLint via Next.js
+- `npm run test` – Vitest
+- `npm run prisma:generate` – Generate Prisma client
+- `npm run prisma:migrate` – `prisma migrate dev`
 
-## Learn More
+## Deploy
+1. Create a Supabase project and grab the Postgres connection string + keys.
+2. Add env vars from `.env.example` to Vercel.
+3. Push to GitHub and import the repo into Vercel.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Next Steps
+- Wire `src/lib/auth.ts` to a real auth provider.
+- Expand the starter with any feature patterns you reuse.
+- Keep cloning this template to ensure every new build stays consistent.
